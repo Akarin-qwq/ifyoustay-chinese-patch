@@ -18,6 +18,11 @@
   - 9 条句子重构，按旧译文适配
   - 4 条全新台词（含 scene5 美佳梦境独白），按旧版语气与译名新翻
 - `font_override.rpy` 的 `init 1000` 修正为 `init 999`（合法范围 -999~999）
+- **补录返回确认框文案**（v1.1 首包漏翻，用户实测发现）：游戏在 `init python` 里裸赋值
+  `layout.MAIN_MENU = "Are you sure you want to return?"`，未套 `_( )` 的字符串扫描器提不到、
+  tl 骨架里没有这条 old/new，增量合并不会覆盖到——手工补录进 `screens/popup_screens.rpy`，
+  `translate chinese strings` 块运行时按字符串内容查（确认屏 `label _(message)`），已用
+  `renpy.translate_string` 探针验证四条确认文案全部命中中文
 - .rpyc 由游戏自带 Ren'Py 8.5.3 解释器重新编译，版本一致
 - 验证：compile 通过、lint 无新增警告、dialogue dump 2127 行含 3 万+ 中文字符、
   旧译名体系不变（美佳/文子/加布里埃拉）、人名英文残留为零
