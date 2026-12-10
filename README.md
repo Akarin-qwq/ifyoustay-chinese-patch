@@ -8,7 +8,18 @@
 2. 解压到游戏根目录（`ifyoustay` 文件夹，与 `ifyoustay.exe` 同级），会合并出 `game/tl/chinese/`
 3. 启动游戏，自动进入简体中文；想用英文/繁體可在设置里切换
 
-## 当前版本：v1.3（2026-12-10）
+## 当前版本：v1.3.1（2026-12-10）
+
+修复两处漏翻（外部排查发现，简繁各 2 处）：
+
+- scene4：`I never thought it sounded depressing before?` —— “depressing”英文残留 →
+  “我从前没觉得它这么**压抑**啊？”
+- scene6：`though I couldn't see where all the holes were` —— “though”英文残留 →
+  “……已经开始撕裂，**不过**我看不出破洞都在哪儿。”
+
+其余内容与 v1.3 相同。
+
+## v1.3（2026-12-10）
 
 **三语切换：English / 简体 / 繁體**，并修复 v1.2 实测暴露的问题：
 
