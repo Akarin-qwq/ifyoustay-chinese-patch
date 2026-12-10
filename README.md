@@ -1,14 +1,32 @@
 # if you stay 汉化补丁
 
-《[if you stay](https://store.steampowered.com/app/4437140/)》（YukimiSoft，2026）的简繁体中文汉化补丁。
+《[if you stay](https://store.steampowered.com/app/4437140/)》（YukimiSoft，2026）的简繁英三语汉化补丁。
 
 ## 使用方法
 
 1. 下载 `ifyoustay_chinese_patch.zip`
 2. 解压到游戏根目录（`ifyoustay` 文件夹，与 `ifyoustay.exe` 同级），会合并出 `game/tl/chinese/`
-3. 启动游戏，自动进入中文
+3. 启动游戏，自动进入简体中文；想用英文/繁體可在设置里切换
 
-## 当前版本：v1.2（2026-12-06）
+## 当前版本：v1.3（2026-12-10）
+
+**三语切换：English / 简体 / 繁體**，并修复 v1.2 实测暴露的问题：
+
+- 语言选择屏新增 **English** 选项，随时可切回英文原版（字体、界面全部还原）
+- **修复“汉化不完全”的真正根因**：v1.1 增量合并的 36 条译文挂在了 `translate chinese xxx_1:`
+  链式块上，而游戏运行时按无后缀 ID 查表（`lookup_translate` 无 `_1` 回退），这些译文从未生效过。
+  本次经运行时探针审计（2126 个对话节点）定位后，将 36 块改名为无后缀 ID，全量接通
+- **修复后记（afterword）区漏翻**：13 条藏在前一行是 `nvl clear` 的组合块里，
+  旧扫描器盲区；按旧版语气补翻（作者签名 Yasmine 保留原文）
+- **括号修复**：原文 script.rpy:278-281 四行 `[[MIKA]]` 是原版笔误（显示 `[MIKA]]`），
+  译文统一为干净的 `[美佳]`，与全篇人名括号一致
+- 语言选择屏 UI 文案改为英文源串 + `_( )` 三语翻译对，英文模式下不再泄漏中文/豆腐块；
+  英文模式开机时显式 `renpy.change_language(None)`（`preferences.language` 跨会话持久）
+- 恢复原版选项菜单的 **Mika's Room** 按钮（v1.2 屏幕覆盖时误删）
+- 验证：compile 通过、lint 双树各 4264 块、运行时探针缺失审计 0/2126、
+  实机截图三语主菜单与语言选择屏全部正确渲染
+
+## v1.2（2026-12-06）
 
 新增**简繁双语言**，可在游戏内切换：
 
